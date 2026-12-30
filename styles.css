@@ -25,3 +25,16 @@
   }
   a { color: var(--accent); }
   .note { color: #5a6270; }
+
+h2 {
+  font-family: "Source Serif 4", Georgia, serif;
+  color: var(--navy);
+  font-size: 1.4rem;
+  margin: 2.5rem 0 0.75rem;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+li { margin-bottom: 0.5rem; }
