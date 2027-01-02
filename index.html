@@ -31,6 +31,41 @@
       <li><a href="https://github.com/SeanC1801/AeroFlow">AeroFlow</a>: a Kanban board for students and small teams.</li>
     </ul>
 
+        <h2>Try it: AI task sorter</h2>
+    <p>Type a task note and my backend asks an AI to label it.</p>
+    <form id="triage-form">
+      <label for="note">Task note</label>
+      <input id="note" maxlength="300" required placeholder="login button is broken">
+      <button>Sort it</button>
+    </form>
+    <p id="result" aria-live="polite"></p>
+    <p class="note">The AI can be wrong. Don't type private information.</p>
+
+    <script>
+      const form = document.getElementById("triage-form");
+      const result = document.getElementById("result");
+      const button = form.querySelector("button");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        result.textContent = "Thinking...";
+        try {
+          const response = await fetch("/api/triage", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: document.getElementById("note").value }),
+          });
+          const data = await response.json();
+          result.textContent = response.ok
+            ? `Category: ${data.category}. Priority: ${data.priority}. ${data.reason}`
+            : data.error;
+        } catch {
+          result.textContent = "Something went wrong. Try again.";
+        }
+        button.disabled = false;
+      });
+    </script>
     <h2>Posts and capstone</h2>
     <p class="note">My capstone write-up and future posts will go here.</p>
   </main>
