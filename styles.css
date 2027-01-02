@@ -44,5 +44,6 @@ li { margin-bottom: 0.5rem; }
 #note { flex: 1; min-width: 12rem; font: inherit; padding: 0.5rem; }
 #triage-form button { font: inherit; padding: 0.5rem 1rem; background: var(--navy); color: #fff; border: 0; cursor: pointer; }
 
+nav { gap: 0 0.75rem; }
 nav a { display: inline-block; min-width: 44px; line-height: 44px; text-align: center; }
-li a { display: inline-block; padding: 0.4rem 0; }
+li a { padding: 0.5rem 0; }
