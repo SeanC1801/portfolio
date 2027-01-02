@@ -38,3 +38,8 @@ nav {
   gap: 1rem;
 }
 li { margin-bottom: 0.5rem; }
+
+#triage-form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#triage-form label { width: 100%; }
+#note { flex: 1; min-width: 12rem; font: inherit; padding: 0.5rem; }
+#triage-form button { font: inherit; padding: 0.5rem 1rem; background: var(--navy); color: #fff; border: 0; cursor: pointer; }
